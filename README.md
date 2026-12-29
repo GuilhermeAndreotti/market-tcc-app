@@ -1,61 +1,76 @@
+# Market
 
+Sistema para revendas de veículos: organiza o estoque e publica os carros no Mercado Livre. Nasceu como meu TCC e ganhou interface nova na versão 2.0.
 
-## Sobre o projeto
+A API fica em [market-api](https://github.com/GuilhermeAndreotti/market-api).
 
-O objetivo desse projeto é apresentar um protótipo simplificado de umsistema web focado para revendedoras de veículos, com o foco de centralizar as publicações em um sistema só. Além disso também é possível publicar os veículos cadastrados como anúncios no Mercado Livre, no [setor de veículos](https://www.mercadolivre.com.br/c/carros-motos-e-outros), através da integração com o Mercado Livre. O sistema web utilizou React e a UI do [Ant Design](https://ant.design/) para seu desenvolvimento.
+![Painel com o valor em estoque, as vendas do mês, as perguntas sem resposta e os carros há mais tempo no pátio](docs/images/painel.webp)
 
-O diagrama de componentes ilustra a interação realizada com a API do Mercado Livre e o sistema durante o fluxo de publicação:
+## Telas
 
-<div align="center">
-  <img width="713" height="450" alt="image" src="https://github.com/user-attachments/assets/1e192c47-423b-42d8-ab72-4fdcc731a4b3" />
-</div>
+### Estoque
 
-## Integração
+Busca por marca, modelo, cor, ano ou placa. O amarelo marca o que está no Mercado Livre.
 
-A integração é realizado pelo admin master, que nessa tela, poderia se conectar com a conta do Mercado Livre. Após isso, o mesmo podendo remover quando necessário.
+![Lista de veículos em cartões com foto, preço e placa](docs/images/veiculos.webp)
 
-<div align="center">
-  <img width="1298" height="398" alt="image" src="https://github.com/user-attachments/assets/dd549f64-05a2-4c1b-884f-a98b6e6d2925" />
-</div>
+### Veículo
 
-## Instalação
+Fotos, ficha técnica, situação do anúncio e perguntas dos compradores na mesma página.
 
-Rode yarn para instalar as dependências, se não tiver o yarn, rode o primeiro comando antes:
+![Página de um Fiat Pulse anunciado, com fotos, preço e placa](docs/images/veiculo.webp)
+
+### Anúncio
+
+A prévia muda enquanto você escreve. Se faltar algo no cadastro, a tela diz o quê.
+
+![Painel lateral de anúncio, com o formulário à esquerda e a prévia à direita](docs/images/anunciar.webp)
+
+### Cadastro
+
+Só marca, modelo e ano são obrigatórios para salvar.
+
+![Formulário de veículo com fotos e dados de identificação](docs/images/cadastro.webp)
+
+<details>
+<summary><strong>Perguntas, integração, equipe e entrada</strong></summary>
+
+![Lista de perguntas sem resposta](docs/images/perguntas.webp)
+
+![Conta do Mercado Livre conectada, no modo simulado](docs/images/integracao.webp)
+
+![Equipe, com a permissão de anunciar de cada pessoa](docs/images/equipe.webp)
+
+![Tela de entrada](docs/images/login.webp)
+
+</details>
+
+### No celular
+
+![Painel, estoque, veículo e perguntas em telas de celular](docs/images/celular.webp)
+
+## Rodar
+
+1. Suba a [market-api](https://github.com/GuilhermeAndreotti/market-api#rodar), de preferência com `yarn seed`, que cadastra veículos de demonstração.
+2. Aqui, com Node 24+ e Yarn 1:
 
 ```bash
-npm install --global yarn
+yarn
+yarn dev
 ```
 
-```bash
-$ yarn
-```
+Abra `http://localhost:3001` e entre com `master` / `master`. O sistema pede uma senha nova no primeiro acesso.
 
-Após isso, é necessário preencher o env do front, que é
+O Mercado Livre começa **simulado**: dá para publicar, encerrar e responder perguntas sem conta e sem enviar nada. Para usar uma conta real, veja o [roteiro na API](https://github.com/GuilhermeAndreotti/market-api/blob/main/docs/mercado-livre.md).
 
-```env
-REACT_APP_API_KEY=
-REACT_APP_ADMIN_ID=4ab2601e-34fa-4718-beda-1f788077c9f2
-REACT_APP_REDIRECT_URL=
-REACT_APP_MERCADO_LIVRE_URL=
-```
+## Tecnologias
 
-REACT_APP_API_KEY pode ser preenchido http://localhost:3000, por exemplo, por ser a url da API. REACT_APP_ADMIN_ID está com 4ab2601e-34fa-4718-beda-1f788077c9f2 por ser o login padrão do primeiro master.
+React 19, TypeScript, Vite 8, Ant Design 6, TanStack Query e React Router 7.
 
-Por fim, para rodar o projeto, execute:
+## Documentação
 
-```bash
-yarn run start
-```
+- [Índice](docs/README.md)
+- [Histórico de mudanças](CHANGELOG.md)
+- [Guia para agentes de código](AGENTS.md)
 
-Para acessar o sistema com o usuário master:
-
-LOGIN:
-master
-
-SENHA:
-master
-
-## Documentaçôes utilizadas
-
-- https://ant.design/
-- https://react.dev/
+As fotos dos carros vêm do Wikimedia Commons, com [autores e licenças](docs/images/CREDITOS.md).
